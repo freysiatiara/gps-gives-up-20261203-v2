@@ -9,7 +9,18 @@ import os
 
 LINE = "I've rerouted you to the nearest paper map. It's in a museum. Good luck."
 
-OUTPUT_PATH = "/output/entry.txt"
+def _resolve_output_path() -> str:
+    """Prefer ENTRY_OUTPUT, then OUTPUT_DIR/entry.txt, then the default path."""
+    direct = os.environ.get("ENTRY_OUTPUT")
+    if direct:
+        return direct
+    directory = os.environ.get("OUTPUT_DIR")
+    if directory:
+        return os.path.join(directory, "entry.txt")
+    return "/output/entry.txt"
+
+
+OUTPUT_PATH = _resolve_output_path()
 
 
 def write_entry() -> None:
